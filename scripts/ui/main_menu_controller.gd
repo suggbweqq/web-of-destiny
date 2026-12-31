@@ -115,11 +115,12 @@ func _build_menu_ui() -> void:
 	)
 	col.add_child(set_btn)
 
-	var quit_btn: Button = Button.new()
-	quit_btn.text = "QUIT"
-	quit_btn.custom_minimum_size = Vector2(260, 44)
-	quit_btn.pressed.connect(func() -> void: get_tree().quit())
-	col.add_child(quit_btn)
+	if not OS.has_feature("web"):
+		var quit_btn: Button = Button.new()
+		quit_btn.text = "QUIT"
+		quit_btn.custom_minimum_size = Vector2(260, 44)
+		quit_btn.pressed.connect(func() -> void: get_tree().quit())
+		col.add_child(quit_btn)
 
 func _process(_delta: float) -> void:
 	if _hero_model != null:

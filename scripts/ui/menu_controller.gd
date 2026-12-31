@@ -44,12 +44,12 @@ func _build_root_overlays() -> void:
 	_panel_host.visible = false
 	add_child(_panel_host)
 
-	# Dialogue box at bottom center
+	# Dialogue box positioned cleanly near bottom center
 	_dialogue_panel = PanelContainer.new()
-	_dialogue_panel.anchor_left = 0.14
-	_dialogue_panel.anchor_right = 0.86
-	_dialogue_panel.anchor_top = 0.74
-	_dialogue_panel.anchor_bottom = 0.94
+	_dialogue_panel.anchor_left = 0.16
+	_dialogue_panel.anchor_right = 0.84
+	_dialogue_panel.anchor_top = 0.66
+	_dialogue_panel.anchor_bottom = 0.88
 	_dialogue_panel.visible = false
 	var dv: VBoxContainer = VBoxContainer.new()
 	dv.add_theme_constant_override("separation", 6)

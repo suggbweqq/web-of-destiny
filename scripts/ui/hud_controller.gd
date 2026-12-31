@@ -317,6 +317,11 @@ func _process(delta: float) -> void:
 	if _player != null:
 		_district_lbl.text = GameState.current_district
 		_speed_lbl.text = "%.0f m/s · %s" % [_player.velocity.length(), _player.movement_state.replace("_", " ").capitalize()]
+	var show_controls: bool = not GameState.is_in_cutscene
+	if _joystick != null:
+		_joystick.visible = show_controls
+	if _right_cluster != null:
+		_right_cluster.visible = show_controls
 
 	if _marker_active and _camera != null and _camera.camera != null:
 		var cam: Camera3D = _camera.camera
