@@ -5,9 +5,9 @@ extends Node
 ## Scores elevated building/ceiling surfaces around and ahead of the player so the tether
 ## always anchors cleanly onto valid exterior geometry — never inside buildings or underground.
 
-@export var base_max_range: float = 72.0
-@export var min_range: float = 6.5
-@export var min_height_above_player: float = 3.5
+@export var base_max_range: float = 92.0
+@export var min_range: float = 5.0
+@export var min_height_above_player: float = 1.5
 
 var last_candidates_checked: int = 0
 var last_anchor_valid: bool = false
@@ -118,6 +118,31 @@ func find_swing_anchor(
 		last_anchor_point = best_hit["position"] as Vector3
 		last_anchor_normal = best_hit["normal"] as Vector3
 		return best_hit
+
+	# 360-degree nearby building fallback so swinging works cleanly even looking slightly away
+	var ring_angles: Array[float] = [0.0, 0.785, 1.57, 2.356, 3.14, -2.356, -1.57, -0.785]
+	for ang: float in ring_angles:
+		var rdir: Vector3 = Vector3(cos(ang), 0.72, sin(ang)).normalized()
+		query.from = origin + Vector3.UP * 1.0
+		query.to = query.from + rdir * max_range
+		var hit: Dictionary = space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var hp: Vector3 = hit["position"] as Vector3
+		var hn: Vector3 = (hit["normal"] as Vector3).normalized()
+		if hp.y - origin.y >= min_height_above_player and origin.distance_to(hp) >= min_range:
+			last_anchor_valid = true
+			last_anchor_point = hp + hn * 0.18
+			last_anchor_normal = hn
+			return {
+				"valid": true,
+				"position": last_anchor_point,
+				"raw_position": hp,
+				"normal": hn,
+				"distance": origin.distance_to(hp),
+				"score": 0.1,
+				"is_ceiling": hn.y < -0.6,
+			}
 
 	return {"valid": false}
 

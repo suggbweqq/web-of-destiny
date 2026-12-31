@@ -26,10 +26,13 @@ func _build_background_3d() -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky: Sky = Sky.new()
 	var sm: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(0.04, 0.08, 0.19)
-	sm.sky_horizon_color = Color(0.18, 0.34, 0.58)
+	sm.sky_top_color = Color(0.2, 0.44, 0.78)
+	sm.sky_horizon_color = Color(0.92, 0.72, 0.56)
+	sm.ground_bottom_color = Color(0.18, 0.22, 0.28)
 	sky.sky_material = sm
 	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 1.0
 	env.glow_enabled = not OS.has_feature("web")
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.environment = env

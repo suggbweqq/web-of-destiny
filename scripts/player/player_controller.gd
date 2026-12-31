@@ -296,7 +296,14 @@ func _update_character_orientation(delta: float, cam_fwd: Vector3) -> void:
 func _try_attach_web(space_state: PhysicsDirectSpaceState3D, cam_fwd: Vector3) -> bool:
 	var anchor: Dictionary = web_attachment.find_swing_anchor(space_state, global_position, cam_fwd, velocity, _exclude_rids)
 	if not bool(anchor.get("valid", false)):
+		GameState.notification_requested.emit("Move closer to buildings to attach web!", 1.3)
 		return false
+	# Smooth lift-off hop if starting a swing from the ground or rooftop
+	if is_on_floor():
+		var horiz_fwd: Vector3 = Vector3(cam_fwd.x, 0.0, cam_fwd.z)
+		if horiz_fwd.length_squared() > 0.001:
+			horiz_fwd = horiz_fwd.normalized()
+		velocity = velocity + Vector3.UP * 11.5 + horiz_fwd * 9.0
 	swing_physics.attach(
 		anchor["position"] as Vector3,
 		anchor["normal"] as Vector3,

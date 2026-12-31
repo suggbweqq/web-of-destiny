@@ -23,6 +23,8 @@ var _combo_lbl: Label
 var _obj_lbl: Label
 var _district_lbl: Label
 var _speed_lbl: Label
+var _time_lbl: Label
+var _time_slider: HSlider
 var _boss_panel: PanelContainer
 var _boss_name_lbl: Label
 var _boss_hp_bar: ProgressBar
@@ -106,6 +108,38 @@ func _build_hud() -> void:
 	_speed_lbl.add_theme_font_size_override("font_size", 13)
 	_speed_lbl.add_theme_color_override("font_color", Color(0.65, 0.85, 0.98, 0.8))
 	_top_panel.add_child(_speed_lbl)
+
+	# Interactive 24h Day/Night Time Bar (4 real hours = 24 game hours)
+	_time_lbl = Label.new()
+	_time_lbl.text = "08:00 · Morning"
+	_time_lbl.add_theme_font_size_override("font_size", 13)
+	_time_lbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.68))
+	_top_panel.add_child(_time_lbl)
+
+	_time_slider = HSlider.new()
+	_time_slider.min_value = 0.0
+	_time_slider.max_value = 23.99
+	_time_slider.step = 0.25
+	_time_slider.value = GameState.time_of_day
+	_time_slider.custom_minimum_size = Vector2(210, 18)
+	_time_slider.value_changed.connect(func(v: float) -> void:
+		GameState.time_of_day = v
+	)
+	_top_panel.add_child(_time_slider)
+
+	var time_row: HBoxContainer = HBoxContainer.new()
+	time_row.add_theme_constant_override("separation", 4)
+	for preset: Array in [["Morn", 7.5], ["Day", 12.5], ["Eve", 18.0], ["Night", 22.0]]:
+		var tb: Button = Button.new()
+		tb.text = str(preset[0])
+		tb.custom_minimum_size = Vector2(48, 26)
+		var target_h: float = float(preset[1])
+		tb.pressed.connect(func() -> void:
+			GameState.time_of_day = target_h
+			_time_slider.set_value_no_signal(target_h)
+		)
+		time_row.add_child(tb)
+	_top_panel.add_child(time_row)
 
 	# Top-center objective & boss bar
 	var center_col: VBoxContainer = VBoxContainer.new()
@@ -317,6 +351,12 @@ func _process(delta: float) -> void:
 	if _player != null:
 		_district_lbl.text = GameState.current_district
 		_speed_lbl.text = "%.0f m/s · %s" % [_player.velocity.length(), _player.movement_state.replace("_", " ").capitalize()]
+	if _time_lbl != null:
+		var hh: int = int(fposmod(GameState.time_of_day, 24.0))
+		var mm: int = int((fposmod(GameState.time_of_day, 24.0) - float(hh)) * 60.0)
+		_time_lbl.text = "%02d:%02d · %s (4h=24h)" % [hh, mm, WorldEnvironmentCycle.get_period_label(GameState.time_of_day)]
+	if _time_slider != null and not _time_slider.has_focus():
+		_time_slider.set_value_no_signal(fposmod(GameState.time_of_day, 24.0))
 	var show_controls: bool = not GameState.is_in_cutscene
 	if _joystick != null:
 		_joystick.visible = show_controls

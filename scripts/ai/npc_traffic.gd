@@ -13,12 +13,12 @@ func populate(lanes: Array[Dictionary]) -> void:
 	rng.seed = 31415
 
 	var car_colors: Array[Color] = [
-		Color(0.82, 0.18, 0.18),
-		Color(0.18, 0.42, 0.78),
-		Color(0.88, 0.72, 0.16),
-		Color(0.86, 0.88, 0.9),
-		Color(0.18, 0.56, 0.42),
-		Color(0.24, 0.24, 0.28),
+		Color(0.22, 0.24, 0.27),
+		Color(0.76, 0.78, 0.8),
+		Color(0.9, 0.9, 0.88),
+		Color(0.24, 0.34, 0.46),
+		Color(0.46, 0.18, 0.2),
+		Color(0.36, 0.38, 0.4),
 	]
 	var car_mesh: BoxMesh = BoxMesh.new()
 	car_mesh.size = Vector3(2.1, 1.35, 4.4)

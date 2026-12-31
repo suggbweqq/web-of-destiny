@@ -1,11 +1,11 @@
 {
   "source_script": "res://scripts/player/suit_catalog.gd",
   "suits": [
-    {"id": "midnight_pulse", "name": "Midnight Pulse", "unlock": "Default"},
+    {"id": "crimson_aegis", "name": "Crimson Aegis", "unlock": "Default"},
     {"id": "solar_flare", "name": "Solar Flare", "unlock": "Complete Chapter 1"},
     {"id": "bio_emerald", "name": "Bio-Emerald", "unlock": "Complete Chapter 2"},
     {"id": "arctic_veil", "name": "Arctic Veil", "unlock": "Complete Chapter 3"},
-    {"id": "obsidian_stealth", "name": "Obsidian Stealth", "unlock": "Collect 6 Data Shards"},
+    {"id": "midnight_pulse", "name": "Midnight Pulse", "unlock": "Collect 6 Data Shards"},
     {"id": "aegis_prime", "name": "Aegis Prime", "unlock": "Complete Campaign"}
   ]
 }

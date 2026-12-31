@@ -30,13 +30,13 @@ static func get_missions() -> Dictionary:
 			"title": "Rooftop Awakening",
 			"summary": "Meet Maya on comms, calibrate your Aegis suit movement, and reach the Downtown overlook.",
 			"checkpoint": Vector3(0.0, 26.6, 2.0),
-			"unlocks_web": false,
+			"unlocks_web": true,
 			"weather": "clear",
-			"time": 16.5,
+			"time": 8.0,
 			"intro_dialogue": [
-				{"speaker": "Maya Lin", "text": "Kael, audio check! The experimental tether harness is locked to your suit telemetry."},
-				{"speaker": "Vesper", "text": "Loud and clear. Let's test my footing on this rooftop before I try flying off it."},
-				{"speaker": "Maya Lin", "text": "Head to the glowing launch beacon on the north edge to activate your web-shooters."},
+				{"speaker": "Maya Lin", "text": "Kael, audio check! Web-shooters are live — hold SWING near buildings to launch into Helios Bay!"},
+				{"speaker": "Vesper", "text": "Loud and clear. Morning skyline looks incredible — let's test these lines."},
+				{"speaker": "Maya Lin", "text": "Swing or run to the beacon on the north edge whenever you're ready."},
 			],
 			"objectives": [
 				{"type": "reach", "text": "Reach the rooftop launch beacon", "pos": Vector3(-7.0, 27.0, -6.0), "radius": 4.8},

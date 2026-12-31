@@ -51,8 +51,8 @@ var mission_checkpoint_pos: Vector3 = Vector3(0.0, 26.5, 0.0)
 
 var upgrade_points: int = 2
 var unlocked_upgrades: Array[String] = []
-var selected_suit: String = "midnight_pulse"
-var unlocked_suits: Array[String] = ["midnight_pulse"]
+var selected_suit: String = "crimson_aegis"
+var unlocked_suits: Array[String] = ["crimson_aegis"]
 var collected_shards: Array[String] = []
 var discovered_areas: Array[String] = []
 var total_shards: int = 12
@@ -67,7 +67,7 @@ var player_max_focus: float = 100.0
 var current_combo: int = 0
 var player_world_position: Vector3 = Vector3(0.0, 26.5, 0.0)
 var current_district: String = "Downtown"
-var time_of_day: float = 16.5 # Golden late afternoon on start
+var time_of_day: float = 8.0 # Crisp bright morning start (24h game = 4 real hours)
 var current_weather: String = "clear"
 
 # Settings
@@ -129,7 +129,7 @@ func _ensure_input_actions() -> void:
 
 func reset_for_new_game() -> void:
 	campaign_finished = false
-	web_unlocked = false
+	web_unlocked = true
 	current_chapter = 1
 	current_mission_id = "ch1_m1"
 	completed_missions.clear()
@@ -138,12 +138,12 @@ func reset_for_new_game() -> void:
 	mission_checkpoint_pos = Vector3(0.0, 26.2, 0.0)
 	upgrade_points = 2
 	unlocked_upgrades.clear()
-	selected_suit = "midnight_pulse"
-	unlocked_suits = ["midnight_pulse"]
+	selected_suit = "crimson_aegis"
+	unlocked_suits = ["crimson_aegis"]
 	collected_shards.clear()
 	discovered_areas.clear()
 	best_time_trials.clear()
-	time_of_day = 16.5
+	time_of_day = 8.0
 	current_weather = "clear"
 	current_combo = 0
 	player_focus = 25.0
@@ -256,7 +256,7 @@ func record_shard(shard_id: String) -> bool:
 	collected_shards.append(shard_id)
 	add_upgrade_points(1)
 	if collected_shards.size() >= 6:
-		unlock_suit("obsidian_stealth")
+		unlock_suit("midnight_pulse")
 	collectible_found.emit(shard_id, collected_shards.size(), total_shards)
 	notification_requested.emit("Data Shard %d/%d (+1 UP)" % [collected_shards.size(), total_shards], 2.5)
 	state_changed.emit()
@@ -349,11 +349,11 @@ func load_from_save_dict(data: Dictionary) -> void:
 	for u: Variant in data.get("unlocked_upgrades", []):
 		unlocked_upgrades.append(str(u))
 	unlocked_suits.clear()
-	for su: Variant in data.get("unlocked_suits", ["midnight_pulse"]):
+	for su: Variant in data.get("unlocked_suits", ["crimson_aegis"]):
 		unlocked_suits.append(str(su))
 	if unlocked_suits.is_empty():
-		unlocked_suits.append("midnight_pulse")
-	selected_suit = str(data.get("selected_suit", "midnight_pulse"))
+		unlocked_suits.append("crimson_aegis")
+	selected_suit = str(data.get("selected_suit", "crimson_aegis"))
 	if not unlocked_suits.has(selected_suit):
 		selected_suit = unlocked_suits[0]
 	collected_shards.clear()

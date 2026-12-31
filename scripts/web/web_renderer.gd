@@ -81,7 +81,7 @@ func update_web(delta: float, active_swing: bool, start_pos: Vector3, end_pos: V
 
 	_anchor_marker.visible = true
 	_anchor_marker.global_position = end_pos
-	_draw_ribbon(start_pos, end_pos, 0.065, sag, 10)
+	_draw_ribbon(start_pos, end_pos, 0.115, sag, 10)
 
 func _draw_ribbon(a: Vector3, b: Vector3, half_width: float, sag: float, segments: int) -> void:
 	var ab: Vector3 = b - a
