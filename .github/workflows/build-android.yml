@@ -99,7 +99,8 @@ jobs:
       - name: Verify Godot version & import project
         run: |
           /tmp/godot/godot --version
-          /tmp/godot/godot --headless --path . --import || /tmp/godot/godot --headless --path . --editor --quit
+          /tmp/godot/godot --headless --path . --import
+          ls -la .godot/
 
       - name: Run headless automated tests
         run: |

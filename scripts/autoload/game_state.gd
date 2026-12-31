@@ -96,10 +96,36 @@ var _upgrade_catalog_cache: Dictionary = {}
 var _suit_catalog_cache: Dictionary = {}
 
 func _ready() -> void:
+	_ensure_input_actions()
 	_upgrade_catalog_cache = UpgradeCatalog.get_all_upgrades()
 	_suit_catalog_cache = SuitCatalog.get_all_suits()
 	recalculate_player_max_stats()
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _ensure_input_actions() -> void:
+	var key_map: Dictionary = {
+		"move_forward": KEY_W,
+		"move_backward": KEY_S,
+		"move_left": KEY_A,
+		"move_right": KEY_D,
+		"jump": KEY_SPACE,
+		"sprint": KEY_SHIFT,
+		"web_swing": KEY_E,
+		"web_zip": KEY_Q,
+		"attack": KEY_J,
+		"dodge": KEY_K,
+		"special": KEY_L,
+		"dive": KEY_C,
+		"toggle_debug": KEY_F3,
+		"pause": KEY_ESCAPE,
+	}
+	for action_name: String in key_map.keys():
+		if not InputMap.has_action(action_name):
+			InputMap.add_action(action_name, 0.2)
+		if InputMap.action_get_events(action_name).is_empty():
+			var ev: InputEventKey = InputEventKey.new()
+			ev.physical_keycode = int(key_map[action_name]) as Key
+			InputMap.action_add_event(action_name, ev)
 
 func reset_for_new_game() -> void:
 	campaign_finished = false

@@ -323,7 +323,11 @@ func _make_music_loop_wav(action: bool) -> AudioStreamWAV:
 	var total_n: int = int(SAMPLE_RATE * beat_dur * float(beats))
 	var s: PackedFloat32Array = PackedFloat32Array()
 	s.resize(total_n)
-	var bass_notes: Array[float] = [110.0, 110.0, 87.31, 98.0] if action else [110.0, 130.81, 87.31, 98.0]
+	var bass_notes: Array[float]
+	if action:
+		bass_notes = [110.0, 110.0, 87.31, 98.0]
+	else:
+		bass_notes = [110.0, 130.81, 87.31, 98.0]
 	var arp_notes: Array[float] = [220.0, 261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66]
 	for i: int in range(total_n):
 		var sec: float = float(i) / float(SAMPLE_RATE)
