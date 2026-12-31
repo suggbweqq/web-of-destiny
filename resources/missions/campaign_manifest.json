@@ -1,0 +1,16 @@
+{
+  "title": "Web of Destiny",
+  "city": "Helios Bay",
+  "protagonist": "Kaelen Mercer (Vesper)",
+  "source_script": "res://scripts/missions/campaign_data.gd",
+  "chapters": [
+    {"chapter": 1, "title": "First Flight", "missions": ["ch1_m1", "ch1_m2", "ch1_m3"]},
+    {"chapter": 2, "title": "Hidden Threats", "missions": ["ch2_m1", "ch2_m2", "ch2_m3"], "boss": "Strider-09"},
+    {"chapter": 3, "title": "The Enemy Within", "missions": ["ch3_m1", "ch3_m2", "ch3_m3"], "boss": "Bastion"},
+    {"chapter": 4, "title": "City in Danger", "missions": ["ch4_m1", "ch4_m2", "ch4_m3"], "boss": "Vexra"},
+    {"chapter": 5, "title": "Web of Destiny", "missions": ["ch5_m1", "ch5_m2", "ch5_m3"], "boss": "Monarch Prime"}
+  ],
+  "total_data_shards": 12,
+  "total_secret_areas": 4,
+  "time_trials": ["trial_downtown_loop", "trial_park_glide"]
+}

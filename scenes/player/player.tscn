@@ -1,0 +1,52 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_pc"]
+[ext_resource type="Script" path="res://scripts/player/player_model.gd" id="2_pm"]
+[ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="3_pa"]
+[ext_resource type="Script" path="res://scripts/web/web_attachment.gd" id="4_wa"]
+[ext_resource type="Script" path="res://scripts/physics/swing_physics.gd" id="5_sp"]
+[ext_resource type="Script" path="res://scripts/physics/air_control.gd" id="6_ac"]
+[ext_resource type="Script" path="res://scripts/physics/wall_movement.gd" id="7_wm"]
+[ext_resource type="Script" path="res://scripts/web/web_renderer.gd" id="8_wr"]
+[ext_resource type="Script" path="res://scripts/web/web_debug.gd" id="9_wd"]
+[ext_resource type="Script" path="res://scripts/combat/combat_system.gd" id="10_cs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.42
+height = 1.78
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 43
+script = ExtResource("1_pc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="PlayerModel" type="Node3D" parent="."]
+script = ExtResource("2_pm")
+
+[node name="PlayerAnimator" type="Node" parent="."]
+script = ExtResource("3_pa")
+
+[node name="WebAttachment" type="Node" parent="."]
+script = ExtResource("4_wa")
+
+[node name="SwingPhysics" type="Node" parent="."]
+script = ExtResource("5_sp")
+
+[node name="AirControl" type="Node" parent="."]
+script = ExtResource("6_ac")
+
+[node name="WallMovement" type="Node" parent="."]
+script = ExtResource("7_wm")
+
+[node name="WebRenderer" type="Node3D" parent="."]
+script = ExtResource("8_wr")
+
+[node name="WebDebug" type="Node3D" parent="."]
+script = ExtResource("9_wd")
+
+[node name="CombatSystem" type="Node" parent="."]
+script = ExtResource("10_cs")

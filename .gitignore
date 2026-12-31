@@ -1,0 +1,11 @@
+# Godot 4.x generated files
+.godot/
+*.import
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+export.cfg
+*.tmp
+.DS_Store

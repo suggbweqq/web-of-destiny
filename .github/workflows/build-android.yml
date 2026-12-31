@@ -1,0 +1,141 @@
+name: Build Android APK (Godot 4.8 Stable)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_RELEASE_TAG: "4.8-stable"
+  EXPORT_NAME: "web_of_destiny.apk"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Verify Android SDK & install build-tools/platform if needed
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+            "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          fi
+          ls -la "$SDK_DIR/build-tools" "$SDK_DIR/platforms"
+
+      - name: Cache Godot 4.8 editor and export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_RELEASE_TAG }}-android-v1
+
+      - name: Download & install Godot 4.8 Stable + Export Templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          echo "Downloading Godot editor..."
+          curl -fSL -o /tmp/godot/godot.zip \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64.zip"
+          unzip -q -o /tmp/godot/godot.zip -d /tmp/godot
+          mv /tmp/godot/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64 /tmp/godot/godot
+          chmod +x /tmp/godot/godot
+          rm -f /tmp/godot/godot.zip
+
+          echo "Downloading Godot export templates..."
+          curl -fSL -o /tmp/godot/templates.tpz \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_RELEASE_TAG}_export_templates.tpz"
+          unzip -q -o /tmp/godot/templates.tpz -d /tmp/godot/tpl
+          mv /tmp/godot/tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -rf /tmp/godot/templates.tpz /tmp/godot/tpl
+          ls -lh ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: Configure Godot editor settings & debug keystore
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/debug.keystore"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_PATH" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=WebOfDestiny,C=US"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$KEYSTORE_PATH" > ~/.config/godot/editor_settings-4.8.tres
+          cat ~/.config/godot/editor_settings-4.8.tres
+
+          # Also populate keystore fields directly inside CI export_presets.cfg copy
+          sed -i "s|keystore/debug=\"\"|keystore/debug=\"${KEYSTORE_PATH}\"|g" export_presets.cfg
+          sed -i "s|keystore/debug_user=\"\"|keystore/debug_user=\"androiddebugkey\"|g" export_presets.cfg
+          sed -i "s|keystore/debug_password=\"\"|keystore/debug_password=\"android\"|g" export_presets.cfg
+
+      - name: Verify Godot version & import project
+        run: |
+          /tmp/godot/godot --version
+          /tmp/godot/godot --headless --path . --import || /tmp/godot/godot --headless --path . --editor --quit
+
+      - name: Run headless automated tests
+        run: |
+          set -e
+          for test_script in \
+            res://tests/physics/test_web_physics.gd \
+            res://tests/gameplay/test_combat_and_missions.gd \
+            res://tests/save/test_save_system.gd \
+            res://tests/performance/test_city_budget.gd; do
+            echo "=== Running $test_script ==="
+            /tmp/godot/godot --headless --path . -s "$test_script"
+          done
+
+      - name: Export Android APK (Debug Signed)
+        run: |
+          mkdir -p build
+          /tmp/godot/godot --headless --path . --verbose --export-debug "Android" "build/${EXPORT_NAME}"
+          ls -lh "build/${EXPORT_NAME}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-of-destiny-apk
+          path: build/${{ env.EXPORT_NAME }}
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-latest
+          name: "Web of Destiny — Android APK (Godot 4.8 Stable)"
+          body: |
+            Automated Godot 4.8 Stable Android APK build.
+            - Target: `arm64-v8a` (Android 7.0+ / API 24–35)
+            - Package: `com.webofdestiny.game`
+            - Commit: `${{ github.sha }}`
+          files: build/${{ env.EXPORT_NAME }}
+          draft: false
+          prerelease: false

@@ -1,0 +1,18 @@
+{
+  "categories": ["Web", "Physical", "Special"],
+  "source_script": "res://scripts/progression/upgrade_catalog.gd",
+  "upgrades": [
+    {"id": "web_swing_control", "category": "Web", "cost": 1, "min_chapter": 1},
+    {"id": "web_zip_velocity", "category": "Web", "cost": 1, "min_chapter": 1},
+    {"id": "web_air_mastery", "category": "Web", "cost": 2, "min_chapter": 2, "requires": "web_swing_control"},
+    {"id": "web_long_tether", "category": "Web", "cost": 2, "min_chapter": 2, "requires": "web_zip_velocity"},
+    {"id": "phys_sprint_agility", "category": "Physical", "cost": 1, "min_chapter": 1},
+    {"id": "phys_vitality", "category": "Physical", "cost": 1, "min_chapter": 1},
+    {"id": "phys_combo_power", "category": "Physical", "cost": 2, "min_chapter": 2, "requires": "phys_sprint_agility"},
+    {"id": "phys_perfect_guard", "category": "Physical", "cost": 2, "min_chapter": 3, "requires": "phys_vitality"},
+    {"id": "spec_web_snare", "category": "Special", "cost": 1, "min_chapter": 1},
+    {"id": "spec_focus_surge", "category": "Special", "cost": 1, "min_chapter": 2, "requires": "spec_web_snare"},
+    {"id": "spec_double_boost", "category": "Special", "cost": 2, "min_chapter": 3, "requires": "spec_focus_surge"},
+    {"id": "spec_overdrive", "category": "Special", "cost": 3, "min_chapter": 4, "requires": "spec_double_boost"}
+  ]
+}

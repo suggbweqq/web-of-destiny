@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#060c18"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38f9ff"/>
+      <stop offset="100%" stop-color="#2b7cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g stroke="#2b7cff" stroke-opacity="0.38" stroke-width="5" fill="none">
+    <line x1="256" y1="256" x2="256" y2="24"/>
+    <line x1="256" y1="256" x2="488" y2="256"/>
+    <line x1="256" y1="256" x2="256" y2="488"/>
+    <line x1="256" y1="256" x2="24" y2="256"/>
+    <line x1="256" y1="256" x2="420" y2="92"/>
+    <line x1="256" y1="256" x2="92" y2="92"/>
+    <line x1="256" y1="256" x2="420" y2="420"/>
+    <line x1="256" y1="256" x2="92" y2="420"/>
+    <circle cx="256" cy="256" r="95"/>
+    <circle cx="256" cy="256" r="165"/>
+  </g>
+  <path d="M256 122 L292 178 L342 152 L322 214 L388 228 L334 268 L368 332 L298 308 L256 392 L214 308 L144 332 L178 268 L124 228 L190 214 L170 152 L220 178 Z" fill="url(#accent)"/>
+  <path d="M222 218 L248 232 L228 242 Z M290 218 L264 232 L284 242 Z" fill="#060c18"/>
+</svg>
