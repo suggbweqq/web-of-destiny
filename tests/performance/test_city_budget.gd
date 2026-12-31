@@ -3,7 +3,13 @@ extends SceneTree
 ## Headless Godot 4.8 verification test for City district & collectible budget.
 ## Run via: godot --headless -s res://tests/performance/test_city_budget.gd
 
-func _init() -> void:
+var _ran: bool = false
+
+func _process(_delta: float) -> bool:
+	if _ran:
+		return true
+	_ran = true
+
 	var passed: int = 0
 	var failed: int = 0
 
@@ -18,3 +24,4 @@ func _init() -> void:
 	city.free()
 	print("test_city_budget: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+	return true

@@ -3,7 +3,13 @@ extends SceneTree
 ## Headless Godot 4.8 verification test for Web Swing Physics & Air Control.
 ## Run via: godot --headless -s res://tests/physics/test_web_physics.gd
 
-func _init() -> void:
+var _ran: bool = false
+
+func _process(_delta: float) -> bool:
+	if _ran:
+		return true
+	_ran = true
+
 	var passed: int = 0
 	var failed: int = 0
 
@@ -55,5 +61,8 @@ func _init() -> void:
 		failed += 1
 		push_error("FAIL: dive boost unexpected=%f air_v=%s" % [boost, str(air_v)])
 
+	sp.free()
+	ac.free()
 	print("test_web_physics: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+	return true

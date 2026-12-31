@@ -3,7 +3,13 @@ extends SceneTree
 ## Headless Godot 4.8 verification test for Campaign Data, Upgrades, and Suit Catalog.
 ## Run via: godot --headless -s res://tests/gameplay/test_combat_and_missions.gd
 
-func _init() -> void:
+var _ran: bool = false
+
+func _process(_delta: float) -> bool:
+	if _ran:
+		return true
+	_ran = true
+
 	var passed: int = 0
 	var failed: int = 0
 
@@ -35,3 +41,4 @@ func _init() -> void:
 
 	print("test_combat_and_missions: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+	return true

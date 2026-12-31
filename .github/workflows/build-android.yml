@@ -111,7 +111,7 @@ jobs:
             res://tests/save/test_save_system.gd \
             res://tests/performance/test_city_budget.gd; do
             echo "=== Running $test_script ==="
-            /tmp/godot/godot --headless --path . -s "$test_script"
+            timeout 60s /tmp/godot/godot --headless --path . -s "$test_script"
           done
 
       - name: Export Android APK (Debug Signed)

@@ -3,15 +3,21 @@ extends SceneTree
 ## Headless Godot 4.8 verification test for Save/Load dictionary roundtrip.
 ## Run via: godot --headless -s res://tests/save/test_save_system.gd
 
-func _init() -> void:
+var _ran: bool = false
+
+func _process(_delta: float) -> bool:
+	if _ran:
+		return true
+	_ran = true
+
 	var passed: int = 0
 	var failed: int = 0
 
 	var gs: Node = root.get_node_or_null("GameState")
 	if gs == null:
-		print("SKIP: Run with autoloads active inside Godot project.")
+		print("SKIP: GameState autoload not present.")
 		quit(0)
-		return
+		return true
 
 	gs.call("reset_for_new_game")
 	gs.set("current_chapter", 3)
@@ -27,3 +33,4 @@ func _init() -> void:
 
 	print("test_save_system: %d passed, %d failed" % [passed, failed])
 	quit(0 if failed == 0 else 1)
+	return true
