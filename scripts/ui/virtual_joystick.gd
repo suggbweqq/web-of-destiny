@@ -1,4 +1,4 @@
-class_name VirtualJoystick
+class_name TouchJoystick
 extends Control
 
 ## Responsive multi-touch virtual joystick for Android.

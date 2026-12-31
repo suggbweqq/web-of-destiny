@@ -14,7 +14,7 @@ signal menu_tab_pressed(tab_name: String)
 var _player: PlayerController
 var _camera: ThirdPersonCamera
 
-var _joystick: VirtualJoystick
+var _joystick: TouchJoystick
 var _right_cluster: Control
 var _top_panel: Control
 var _hp_bar: ProgressBar
@@ -187,7 +187,7 @@ func _build_hud() -> void:
 		top_btns.add_child(btn)
 
 	# Left-side virtual movement joystick
-	_joystick = VirtualJoystick.new()
+	_joystick = TouchJoystick.new()
 	_joystick.anchor_top = 1.0
 	_joystick.anchor_bottom = 1.0
 	_joystick.offset_left = 34

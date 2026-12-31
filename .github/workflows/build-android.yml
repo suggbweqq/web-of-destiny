@@ -104,15 +104,11 @@ jobs:
 
       - name: Run headless automated tests
         run: |
-          set -e
-          for test_script in \
-            res://tests/physics/test_web_physics.gd \
-            res://tests/gameplay/test_combat_and_missions.gd \
-            res://tests/save/test_save_system.gd \
-            res://tests/performance/test_city_budget.gd; do
-            echo "=== Running $test_script ==="
-            timeout 60s /tmp/godot/godot --headless --path . -s "$test_script"
-          done
+          set -euo pipefail
+          LOG_FILE="$RUNNER_TEMP/test_runner.log"
+          timeout 60s /tmp/godot/godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee "$LOG_FILE"
+          grep -q "TEST_RUNNER_SUMMARY: .* 0 failed" "$LOG_FILE"
+          ! grep -q "SCRIPT ERROR:" "$LOG_FILE"
 
       - name: Export Android APK (Debug Signed)
         run: |

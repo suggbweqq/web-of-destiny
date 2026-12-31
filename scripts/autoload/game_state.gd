@@ -210,8 +210,9 @@ func unlock_upgrade(upgrade_id: String) -> bool:
 	recalculate_player_max_stats()
 	upgrade_unlocked.emit(upgrade_id)
 	state_changed.emit()
-	if SaveManager != null:
-		SaveManager.save_game()
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null:
+		sm.call("save_game")
 	return true
 
 func recalculate_player_max_stats() -> void:
@@ -238,8 +239,9 @@ func select_suit(suit_id: String) -> bool:
 	selected_suit = suit_id
 	suit_changed.emit(suit_id)
 	state_changed.emit()
-	if SaveManager != null:
-		SaveManager.save_game()
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null:
+		sm.call("save_game")
 	return true
 
 func add_upgrade_points(amount: int) -> void:
@@ -258,8 +260,9 @@ func record_shard(shard_id: String) -> bool:
 	collectible_found.emit(shard_id, collected_shards.size(), total_shards)
 	notification_requested.emit("Data Shard %d/%d (+1 UP)" % [collected_shards.size(), total_shards], 2.5)
 	state_changed.emit()
-	if SaveManager != null:
-		SaveManager.save_game()
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null:
+		sm.call("save_game")
 	return true
 
 func record_secret_area(area_id: String, area_name: String) -> bool:
@@ -270,8 +273,9 @@ func record_secret_area(area_id: String, area_name: String) -> bool:
 	secret_area_discovered.emit(area_id, area_name)
 	notification_requested.emit("Secret Discovered: %s (+1 UP)" % area_name, 3.0)
 	state_changed.emit()
-	if SaveManager != null:
-		SaveManager.save_game()
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null:
+		sm.call("save_game")
 	return true
 
 func set_paused(paused: bool) -> void:
@@ -292,11 +296,13 @@ func apply_setting(key: String, value: Variant) -> void:
 			float(settings.get("touch_right_offset_x", 0.0))
 		)
 	elif key == "graphics_preset" or key == "resolution_scale" or key == "target_fps":
-		if GraphicsManager != null:
-			GraphicsManager.apply_current_settings()
+		var gm: Node = get_node_or_null("/root/GraphicsManager")
+		if gm != null:
+			gm.call("apply_current_settings")
 	elif key.ends_with("_volume"):
-		if AudioManager != null:
-			AudioManager.apply_volume_settings()
+		var am: Node = get_node_or_null("/root/AudioManager")
+		if am != null:
+			am.call("apply_volume_settings")
 	state_changed.emit()
 
 func to_save_dict() -> Dictionary:
@@ -369,8 +375,10 @@ func load_from_save_dict(data: Dictionary) -> void:
 			settings[str(k)] = (saved_settings as Dictionary)[k]
 	recalculate_player_max_stats()
 	player_hp = player_max_hp
-	if GraphicsManager != null:
-		GraphicsManager.apply_current_settings()
-	if AudioManager != null:
-		AudioManager.apply_volume_settings()
+	var gm: Node = get_node_or_null("/root/GraphicsManager")
+	if gm != null:
+		gm.call("apply_current_settings")
+	var am: Node = get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("apply_volume_settings")
 	state_changed.emit()
