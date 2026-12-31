@@ -39,7 +39,7 @@ func _setup_environment() -> void:
 	env_res.fog_enabled = true
 	env_res.fog_density = 0.0028
 	env_res.fog_light_color = Color(0.55, 0.62, 0.74)
-	env_res.glow_enabled = true
+	env_res.glow_enabled = not OS.has_feature("web")
 	env_res.glow_intensity = 0.45
 	env_res.glow_bloom = 0.2
 

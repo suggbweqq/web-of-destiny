@@ -61,9 +61,9 @@ static func get_missions() -> Dictionary:
 				{"speaker": "Vesper", "text": "Pendulum math in real time. No pressure."},
 			],
 			"objectives": [
-				{"type": "reach", "text": "Swing to the West Avenue checkpoint", "pos": Vector3(-26.0, 49.0, -24.0), "radius": 11.0},
-				{"type": "reach", "text": "Chain a swing to East Tower", "pos": Vector3(26.0, 57.0, -24.0), "radius": 12.0},
-				{"type": "reach", "text": "Touch down near Harborview Boulevard", "pos": Vector3(56.0, 47.0, -24.0), "radius": 12.0},
+				{"type": "reach", "text": "Swing through West Avenue gate", "pos": Vector3(-13.0, 24.0, -14.0), "radius": 13.0},
+				{"type": "reach", "text": "Chain a swing past East Tower", "pos": Vector3(14.0, 26.0, -24.0), "radius": 14.0},
+				{"type": "reach", "text": "Touch down near Harborview Boulevard", "pos": Vector3(44.0, 24.0, -24.0), "radius": 14.0},
 			],
 			"outro_dialogue": [
 				{"speaker": "Vesper", "text": "Whoa! That catch-and-release momentum feels unreal!"},

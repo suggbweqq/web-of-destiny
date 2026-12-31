@@ -78,25 +78,29 @@ func _ready() -> void:
 		failed += 1
 		push_error("FAIL: save roundtrip mismatch")
 
-	# 4. City budget & collectibles
+	# 4. City budget, collectibles & open underground tunnel ramp access
 	var city: CityGenerator = CityGenerator.new()
 	city.build_city()
-	if city.building_count > 30 and city.shard_positions.size() == 12 and city.secret_areas.size() == 4:
+	var tunnel_arch_ok: bool = city.get_node_or_null("TunnelArchTop") != null and city.get_node_or_null("CityGround") == null
+	if city.building_count > 30 and city.shard_positions.size() == 12 and city.secret_areas.size() == 4 and tunnel_arch_ok:
 		passed += 1
 	else:
 		failed += 1
-		push_error("FAIL: city budget count=%d shards=%d secrets=%d" % [city.building_count, city.shard_positions.size(), city.secret_areas.size()])
+		push_error("FAIL: city budget count=%d shards=%d secrets=%d tunnel_ok=%s" % [city.building_count, city.shard_positions.size(), city.secret_areas.size(), str(tunnel_arch_ok)])
 	city.free()
 
 	# 5. Main Menu & Player scene instantiation sanity
 	var player_scene: PackedScene = load("res://scenes/player/player.tscn") as PackedScene
 	var player_inst: Node = player_scene.instantiate() if player_scene != null else null
-	if player_inst != null and player_inst is PlayerController:
+	var mm_scene: PackedScene = load("res://scenes/main/main_menu.tscn") as PackedScene
+	var mm_inst: Node = mm_scene.instantiate() if mm_scene != null else null
+	if player_inst != null and player_inst is PlayerController and mm_inst != null:
 		passed += 1
 		player_inst.free()
+		mm_inst.free()
 	else:
 		failed += 1
-		push_error("FAIL: player.tscn failed to instantiate as PlayerController")
+		push_error("FAIL: player.tscn or main_menu.tscn failed to instantiate")
 
 	print("TEST_RUNNER_SUMMARY: %d passed, %d failed" % [passed, failed])
 	get_tree().quit(0 if failed == 0 else 1)

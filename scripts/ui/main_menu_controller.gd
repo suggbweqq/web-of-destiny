@@ -30,7 +30,7 @@ func _build_background_3d() -> void:
 	sm.sky_horizon_color = Color(0.18, 0.34, 0.58)
 	sky.sky_material = sm
 	env.sky = sky
-	env.glow_enabled = true
+	env.glow_enabled = not OS.has_feature("web")
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.environment = env
 	vp.add_child(we)
@@ -42,8 +42,7 @@ func _build_background_3d() -> void:
 	vp.add_child(sun)
 
 	var cam: Camera3D = Camera3D.new()
-	cam.position = Vector3(-1.35, 1.45, 4.1)
-	cam.look_at(Vector3(0.45, 1.1, 0.0), Vector3.UP)
+	cam.look_at_from_position(Vector3(-1.35, 1.45, 4.1), Vector3(0.45, 1.1, 0.0), Vector3.UP)
 	vp.add_child(cam)
 
 	_hero_model = PlayerModel.new()
@@ -58,10 +57,10 @@ func _build_menu_ui() -> void:
 	add_child(shade)
 
 	var col: VBoxContainer = VBoxContainer.new()
-	col.anchor_left = 0.08
-	col.anchor_right = 0.48
-	col.anchor_top = 0.2
-	col.anchor_bottom = 0.85
+	col.anchor_left = 0.06
+	col.anchor_right = 0.56
+	col.anchor_top = 0.16
+	col.anchor_bottom = 0.88
 	col.add_theme_constant_override("separation", 14)
 	add_child(col)
 

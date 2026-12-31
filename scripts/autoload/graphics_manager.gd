@@ -75,7 +75,7 @@ func apply_current_settings() -> void:
 				if env != null:
 					env.fog_enabled = bool(preset["fog_enabled"])
 					env.fog_density = float(preset["fog_density"])
-					env.glow_enabled = bool(preset["glow_enabled"])
+					env.glow_enabled = bool(preset["glow_enabled"]) and not OS.has_feature("web")
 		for node: Node in tree.get_nodes_in_group("scalable_camera"):
 			if node is Camera3D:
 				(node as Camera3D).far = float(preset["view_distance"])

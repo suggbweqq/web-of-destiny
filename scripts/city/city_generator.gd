@@ -90,8 +90,12 @@ func _define_districts() -> void:
 	]
 
 func _build_ground_and_roads() -> void:
-	# Main city slab
-	_add_static_box(Vector3(0.0, -1.0, 0.0), Vector3(480.0, 2.0, 440.0), _mat_road, GameState.PHYSICS_LAYER_GROUND, "CityGround")
+	# Main city slab split into 4 pieces leaving an open ramp cutout at x=[-13..-3], z=[-36..-16]
+	# so players can actually enter the underground Metro Tunnel & Hidden Chrysalis Lab!
+	_add_static_box(Vector3(-126.5, -1.0, 0.0), Vector3(227.0, 2.0, 440.0), _mat_road, GameState.PHYSICS_LAYER_GROUND, "CityGroundWest")
+	_add_static_box(Vector3(118.5, -1.0, 0.0), Vector3(243.0, 2.0, 440.0), _mat_road, GameState.PHYSICS_LAYER_GROUND, "CityGroundEast")
+	_add_static_box(Vector3(-8.0, -1.0, -128.0), Vector3(10.0, 2.0, 184.0), _mat_road, GameState.PHYSICS_LAYER_GROUND, "CityGroundNorth")
+	_add_static_box(Vector3(-8.0, -1.0, 102.0), Vector3(10.0, 2.0, 236.0), _mat_road, GameState.PHYSICS_LAYER_GROUND, "CityGroundSouth")
 
 	# Primary avenue lanes for traffic AI
 	var avenue_xs: Array[float] = [-108.0, -48.0, 0.0, 48.0, 108.0]
@@ -218,8 +222,12 @@ func _build_special_locations() -> void:
 	_add_static_box(Vector3(-66.0, -9.2, -38.0), Vector3(132.0, 1.4, 18.0), _mat_concrete, GameState.PHYSICS_LAYER_UNDERGROUND, "TunnelFloor")
 	# Tunnel ceiling (crawlable upside-down!)
 	_add_static_box(Vector3(-66.0, -2.2, -38.0), Vector3(132.0, 1.2, 18.0), _mat_concrete, GameState.PHYSICS_LAYER_UNDERGROUND, "TunnelCeiling")
-	# Entry ramp from street near Downtown West
-	_add_static_box(Vector3(-8.0, -4.5, -26.0), Vector3(10.0, 1.0, 20.0), _mat_concrete, GameState.PHYSICS_LAYER_GROUND, "TunnelRamp", Vector3(-24.0, 0.0, 0.0))
+	# Entry ramp from street cutout (x=[-13..-3], z=[-36..-16]) down to tunnel floor (y=-8.5)
+	_add_static_box(Vector3(-8.0, -4.3, -26.0), Vector3(10.0, 1.0, 22.0), _mat_concrete, GameState.PHYSICS_LAYER_GROUND, "TunnelRamp", Vector3(-23.0, 0.0, 0.0))
+	# Glowing entrance arch beacon so players can easily spot the underground access
+	_add_static_box(Vector3(-13.2, 2.2, -16.0), Vector3(0.8, 4.4, 0.8), _mat_lab_glow, GameState.PHYSICS_LAYER_BUILDINGS, "TunnelArchL")
+	_add_static_box(Vector3(-2.8, 2.2, -16.0), Vector3(0.8, 4.4, 0.8), _mat_lab_glow, GameState.PHYSICS_LAYER_BUILDINGS, "TunnelArchR")
+	_add_static_box(Vector3(-8.0, 4.4, -16.0), Vector3(11.2, 0.8, 1.0), _mat_lab_glow, GameState.PHYSICS_LAYER_BUILDINGS, "TunnelArchTop")
 
 	# Hidden Chrysalis Lab chamber
 	_add_static_box(Vector3(-118.0, -9.2, -52.0), Vector3(36.0, 1.4, 34.0), _mat_concrete, GameState.PHYSICS_LAYER_UNDERGROUND, "LabFloor")

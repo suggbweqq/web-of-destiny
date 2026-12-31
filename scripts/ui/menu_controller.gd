@@ -63,6 +63,7 @@ func _build_root_overlays() -> void:
 	dv.add_child(_dialogue_text)
 	var next_btn: Button = Button.new()
 	next_btn.text = "TAP TO CONTINUE ▸"
+	next_btn.custom_minimum_size = Vector2(210, 46)
 	next_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	next_btn.pressed.connect(_advance_dialogue)
 	dv.add_child(next_btn)
@@ -313,8 +314,7 @@ func show_suits_menu() -> void:
 	svp.size = Vector2i(420, 210)
 	svp.transparent_bg = false
 	var cam: Camera3D = Camera3D.new()
-	cam.position = Vector3(0.0, 1.35, 3.6)
-	cam.look_at(Vector3(0.0, 1.05, 0.0), Vector3.UP)
+	cam.look_at_from_position(Vector3(0.0, 1.35, 3.6), Vector3(0.0, 1.05, 0.0), Vector3.UP)
 	svp.add_child(cam)
 	var light: DirectionalLight3D = DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-28.0, 32.0, 0.0)
