@@ -106,14 +106,15 @@ func _build_menu_ui() -> void:
 	col.add_child(new_btn)
 
 	var set_btn: Button = Button.new()
-	set_btn.text = "GRAPHICS PRESET: %s" % str(GameState.settings.get("graphics_preset", "medium")).to_upper()
+	set_btn.text = "GRAPHICS: %s (TAP TO CHANGE)" % str(GameState.settings.get("graphics_preset", "medium")).to_upper()
 	set_btn.custom_minimum_size = Vector2(260, 48)
 	set_btn.pressed.connect(func() -> void:
 		var order: Array[String] = ["low", "medium", "high"]
 		var cur: String = str(GameState.settings.get("graphics_preset", "medium"))
 		var nxt: String = order[(order.find(cur) + 1) % order.size()]
-		GameState.apply_setting("graphics_preset", nxt)
-		set_btn.text = "GRAPHICS PRESET: %s" % nxt.to_upper()
+		GraphicsManager.select_preset(nxt)
+		SaveManager.save_game()
+		set_btn.text = "GRAPHICS: %s (TAP TO CHANGE)" % nxt.to_upper()
 		AudioManager.play_sfx("ui_click", 0.04, -3.0)
 	)
 	col.add_child(set_btn)

@@ -308,6 +308,86 @@ func _build_street_trees_and_lamps() -> void:
 		bulb.add_to_group("city_lamps")
 		add_child(bulb)
 
+	# Realistic park & riverfront benches, fire hydrants, and central park fountain
+	var wood_mat: StandardMaterial3D = CityTextures.make_simple_mat(Color(0.42, 0.27, 0.16), 0.02, 0.9)
+	var hydrant_mat: StandardMaterial3D = CityTextures.make_simple_mat(Color(0.76, 0.16, 0.14), 0.35, 0.42)
+	var bench_spots: Array[Vector3] = [
+		Vector3(53.4, 0.28, -28.0), Vector3(53.4, 0.28, 28.0),
+		Vector3(88.6, 0.28, -28.0), Vector3(88.6, 0.28, 28.0),
+		Vector3(-18.0, 0.28, 118.0), Vector3(-6.0, 0.28, 118.0),
+		Vector3(-18.0, 0.28, 96.0), Vector3(-6.0, 0.28, 96.0),
+	]
+	for bp: Vector3 in bench_spots:
+		var seat: MeshInstance3D = MeshInstance3D.new()
+		var sm: BoxMesh = BoxMesh.new()
+		sm.size = Vector3(2.2, 0.12, 0.62)
+		seat.mesh = sm
+		seat.material_override = wood_mat
+		seat.position = bp + Vector3(0.0, 0.46, 0.0)
+		seat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		seat.add_to_group("scalable_props")
+		add_child(seat)
+		var back: MeshInstance3D = MeshInstance3D.new()
+		var bkm: BoxMesh = BoxMesh.new()
+		bkm.size = Vector3(2.2, 0.45, 0.1)
+		back.mesh = bkm
+		back.material_override = wood_mat
+		back.position = bp + Vector3(0.0, 0.72, 0.26)
+		back.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		back.add_to_group("scalable_props")
+		add_child(back)
+		for lx: float in [-0.9, 0.9]:
+			var leg: MeshInstance3D = MeshInstance3D.new()
+			var lm: BoxMesh = BoxMesh.new()
+			lm.size = Vector3(0.12, 0.46, 0.56)
+			leg.mesh = lm
+			leg.material_override = _mat_steel
+			leg.position = bp + Vector3(lx, 0.23, 0.0)
+			leg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			leg.add_to_group("scalable_props")
+			add_child(leg)
+
+	# Downtown street corner fire hydrants
+	for hp: Vector3 in [Vector3(-14.5, 0.0, -14.5), Vector3(14.5, 0.0, -14.5), Vector3(-14.5, 0.0, 14.5), Vector3(14.5, 0.0, 14.5)]:
+		var hyd: MeshInstance3D = MeshInstance3D.new()
+		var hm: CylinderMesh = CylinderMesh.new()
+		hm.top_radius = 0.17
+		hm.bottom_radius = 0.21
+		hm.height = 0.78
+		hm.radial_segments = 8
+		hyd.mesh = hm
+		hyd.material_override = hydrant_mat
+		hyd.position = hp + Vector3(0.0, 0.39, 0.0)
+		hyd.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hyd.add_to_group("scalable_props")
+		add_child(hyd)
+
+	# Classic stone fountain in Verdant Park pond
+	var f_base: MeshInstance3D = MeshInstance3D.new()
+	var fbm: CylinderMesh = CylinderMesh.new()
+	fbm.top_radius = 2.1
+	fbm.bottom_radius = 2.4
+	fbm.height = 1.6
+	fbm.radial_segments = 12
+	f_base.mesh = fbm
+	f_base.material_override = _mat_concrete
+	f_base.position = Vector3(-42.0, 0.9, 92.0)
+	f_base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	f_base.add_to_group("scalable_props")
+	add_child(f_base)
+	var f_spout: MeshInstance3D = MeshInstance3D.new()
+	var fsm: CylinderMesh = CylinderMesh.new()
+	fsm.top_radius = 0.5
+	fsm.bottom_radius = 1.2
+	fsm.height = 2.2
+	fsm.radial_segments = 10
+	f_spout.mesh = fsm
+	f_spout.material_override = _mat_beacon
+	f_spout.position = Vector3(-42.0, 2.2, 92.0)
+	f_spout.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	f_spout.add_to_group("scalable_props")
+	add_child(f_spout)
+
 func _spawn_realistic_tree(base_pos: Vector3, scale_f: float, tone: int) -> void:
 	var tree_root: Node3D = Node3D.new()
 	tree_root.position = base_pos
@@ -420,7 +500,33 @@ func _add_building(base_pos: Vector3, size: Vector3, mat: StandardMaterial3D, no
 			spire.material_override = _mat_steel
 			spire.position = Vector3(base_pos.x - size.x * 0.18, base_pos.y + size.y + 4.5, base_pos.z + size.z * 0.16)
 			spire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			spire.add_to_group("scalable_props")
 			add_child(spire)
+		elif node_name.begins_with("Res_") and (hash(node_name) % 2 == 0):
+			var wt_tank: MeshInstance3D = MeshInstance3D.new()
+			var wtm: CylinderMesh = CylinderMesh.new()
+			wtm.top_radius = 1.55
+			wtm.bottom_radius = 1.65
+			wtm.height = 3.2
+			wtm.radial_segments = 10
+			wt_tank.mesh = wtm
+			wt_tank.material_override = _mat_trunk
+			wt_tank.position = Vector3(base_pos.x - size.x * 0.2, base_pos.y + size.y + 3.4, base_pos.z + size.z * 0.18)
+			wt_tank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			wt_tank.add_to_group("scalable_props")
+			add_child(wt_tank)
+			var wt_roof: MeshInstance3D = MeshInstance3D.new()
+			var wrm: CylinderMesh = CylinderMesh.new()
+			wrm.top_radius = 0.05
+			wrm.bottom_radius = 1.85
+			wrm.height = 1.25
+			wrm.radial_segments = 10
+			wt_roof.mesh = wrm
+			wt_roof.material_override = _mat_steel
+			wt_roof.position = wt_tank.position + Vector3(0.0, 2.2, 0.0)
+			wt_roof.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			wt_roof.add_to_group("scalable_props")
+			add_child(wt_roof)
 
 func _add_static_box(center: Vector3, size: Vector3, mat: Material, layer: int, node_name: String, rot_deg: Vector3 = Vector3.ZERO) -> StaticBody3D:
 	var body: StaticBody3D = StaticBody3D.new()

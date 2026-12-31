@@ -188,23 +188,35 @@ func show_pause_menu() -> void:
 func show_settings_menu() -> void:
 	var body: VBoxContainer = _open_modal("SETTINGS")
 
-	# Graphics preset buttons
+	# Graphics preset buttons (Low / Medium / High with live active highlight)
+	var cur_preset: String = str(GameState.settings.get("graphics_preset", "medium"))
+	var preset_meta: Dictionary = GraphicsManager.get_preset_data()
 	var gfx_lbl: Label = Label.new()
-	gfx_lbl.text = "Graphics Preset"
+	gfx_lbl.text = "Graphics Quality: %s" % str(preset_meta.get("label", cur_preset.to_upper()))
+	gfx_lbl.add_theme_color_override("font_color", Color(0.35, 0.94, 1.0))
 	body.add_child(gfx_lbl)
 	var gfx_row: HBoxContainer = HBoxContainer.new()
+	gfx_row.add_theme_constant_override("separation", 8)
 	for p: String in ["low", "medium", "high"]:
 		var b: Button = Button.new()
-		b.text = p.capitalize()
+		b.text = ("[✓] " if p == cur_preset else "") + p.to_upper()
+		b.custom_minimum_size = Vector2(0, 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var preset_key: String = p
 		b.pressed.connect(func() -> void:
-			GameState.apply_setting("graphics_preset", preset_key)
+			GraphicsManager.select_preset(preset_key)
 			SaveManager.save_game()
 			show_settings_menu()
 		)
 		gfx_row.add_child(b)
 	body.add_child(gfx_row)
+
+	var gfx_hint: Label = Label.new()
+	gfx_hint.text = "Low = 30 FPS + No Shadows + Lower Res (best for budget phones) · Medium = Balanced · High = Max Distance + Shadows"
+	gfx_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	gfx_hint.add_theme_font_size_override("font_size", 13)
+	gfx_hint.add_theme_color_override("font_color", Color(0.76, 0.84, 0.92))
+	body.add_child(gfx_hint)
 
 	# FPS cap
 	var fps_row: HBoxContainer = HBoxContainer.new()
